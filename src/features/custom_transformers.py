@@ -1,27 +1,11 @@
 import pandas as pd
 import numpy as np
-from .Cleanser import Cleanser
 from sklearn.base import BaseEstimator, TransformerMixin
 from sklearn.utils.validation import check_array, check_is_fitted
 from sklearn.preprocessing import StandardScaler
 from sklearn import set_config
 from copy import copy
 
-
-# BasicCleanser transformer
-class BasicCleanser(BaseEstimator, TransformerMixin):
-  def __init__(self):
-    pass
-
-  def fit(self, X, y=None):
-    self.fitted_ = True
-    return self
-
-  def transform(self, X):
-    check_is_fitted(self)
-    X = X.copy(deep=True)
-    cleanser = Cleanser(X)
-    return cleanser.clean()
 
 # OutlierDealer transformer
 class OutlierDealer(BaseEstimator, TransformerMixin):
