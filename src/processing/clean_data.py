@@ -1,6 +1,6 @@
 import pandas as pd
 from src.utils.config import get_settings
-from src.features.Cleanser import Cleanser
+from src.controllers.Cleanser import Cleanser
 from sklearn.model_selection import train_test_split
 
 def main():
