@@ -7,7 +7,10 @@ class Settings(BaseSettings):
     TEST_DATA_PATH : str
     TEST_SIZE: float = 0.2
     RANDOM_STATE: int = 42
-    
+    PLOT_STYLE : str
+    COLOR_PALETTE : str
+    PLOT_SAVE_PATH : str
+
     class Config:
         env_file = ".env"
         
