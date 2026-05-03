@@ -97,25 +97,25 @@ class TargetScaler(BaseEstimator, TransformerMixin):
   def __init__(self):
     self.scaler = StandardScaler()
 
-  def fit(self, X, y=None):
-    X = X.copy(deep=True)
-    X = check_array(X)
-    X = np.log1p(X)
-    self.scaler.fit(X)
+  def fit(self, y):
+    y = y.copy()
+    y = check_array(y)
+    y = np.log1p(y)
+    self.scaler.fit(y)
     self.is_fitted_ = True
     return self
 
-  def transform(self, X):
+  def transform(self, y):
     check_is_fitted(self)
-    X = X.copy(deep=True)
-    X = check_array(X)
-    X = np.log1p(X)
-    X = self.scaler.transform(X)
-    return X
+    y = y.copy()
+    y = check_array(y)
+    y = np.log1p(y)
+    y = self.scaler.transform(y)
+    return y
 
-  def inverse_transform(self, X):
+  def inverse_transform(self, y):
     check_is_fitted(self)
-    X = check_array(X)
-    X = self.scaler.inverse_transform(X)
-    X = np.expm1(X)
-    return X
+    y = check_array(y)
+    y = self.scaler.inverse_transform(y)
+    y = np.expm1(y)
+    return y
